@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindQuest — Learning is the Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗡️</text></svg>" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <h1 class="logo">🗡️ Mind<span>Quest</span></h1>
+        <p class="subtitle">Learning is the adventure. Facts are your weapons.</p>
+        <div class="player-banner">
+          <div class="stat-chip">⭐ <span id="home-xp">0</span> XP</div>
+          <div class="stat-chip">🏆 Lv <span id="home-level">1</span></div>
+          <div class="stat-chip">🛡️ <span id="home-quests">0</span> quests won</div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Choose your quest</h2>
+      <div id="quest-list" class="quest-grid"></div>
+
+      <h2 class="section-title">🔥 Forge a new quest</h2>
+      <div class="forge-card">
+        <p id="forge-desc">Type anything you want to learn and the AI will forge a fresh quest — levels, boss and all.</p>
+        <div class="forge-row">
+          <input id="forge-topic" type="text" maxlength="200"
+                 placeholder="e.g. Photosynthesis, the French Revolution, SQL joins…" />
+          <button id="forge-btn" class="btn btn-primary">⚒️ Forge Quest</button>
+        </div>
+        <details class="forge-notes">
+          <summary>Optional: paste your own notes to build the quest from</summary>
+          <textarea id="forge-notes" rows="5" placeholder="Paste lecture notes, a textbook excerpt, study material…"></textarea>
+        </details>
+        <p id="forge-status" class="forge-status"></p>
+      </div>
+    </section>
+
+    <!-- ============ LEVEL INTRO ============ -->
+    <section id="screen-intro" class="screen">
+      <div class="intro-card">
+        <div id="intro-emoji" class="intro-emoji">🪐</div>
+        <h2 id="intro-title"></h2>
+        <p id="intro-sub"></p>
+        <button id="intro-go" class="btn btn-primary btn-big">Let's go! →</button>
+        <button id="intro-quit" class="btn btn-ghost">← Back to map</button>
+      </div>
+    </section>
+
+    <!-- ============ QUESTION / BATTLE ============ -->
+    <section id="screen-play" class="screen">
+      <div class="hud">
+        <div class="hud-left">
+          <span id="hud-hearts" class="hearts">❤️❤️❤️</span>
+        </div>
+        <div class="hud-mid">
+          <div class="progress-track"><div id="hud-progress" class="progress-fill"></div></div>
+        </div>
+        <div class="hud-right">
+          <span id="hud-streak" class="streak hidden">🔥0</span>
+          <span class="coin">🪙 <span id="hud-coins">0</span></span>
+          <span class="xp-chip">⭐ <span id="hud-xp">0</span></span>
+        </div>
+      </div>
+
+      <!-- Boss bar (boss mode only) -->
+      <div id="boss-bar" class="boss-bar hidden">
+        <div class="boss-head">
+          <span id="boss-emoji" class="boss-emoji">🐉</span>
+          <span id="boss-name" class="boss-name"></span>
+        </div>
+        <div class="boss-hp-track"><div id="boss-hp" class="boss-hp-fill"></div></div>
+      </div>
+
+      <div id="question-card" class="question-card">
+        <p id="q-counter" class="q-counter"></p>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="q-choices" class="choices"></div>
+        <div id="q-textinput" class="text-answer hidden">
+          <input id="q-input" type="text" placeholder="Type your answer…" autocomplete="off" />
+          <button id="q-submit" class="btn btn-primary">Attack! ⚡</button>
+        </div>
+        <div class="powerups">
+          <button id="pw-hint" class="btn btn-power">💡 Hint <small>15🪙</small></button>
+          <button id="pw-fifty" class="btn btn-power">✂️ 50/50 <small>20🪙</small></button>
+        </div>
+        <p id="q-hint" class="hint-text hidden"></p>
+      </div>
+
+      <div id="feedback" class="feedback hidden">
+        <h3 id="fb-title"></h3>
+        <p id="fb-explain"></p>
+        <button id="fb-next" class="btn btn-primary btn-big">Continue →</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="screen-result" class="screen">
+      <div class="intro-card">
+        <div id="result-emoji" class="intro-emoji">🎉</div>
+        <h2 id="result-title"></h2>
+        <p id="result-sub"></p>
+        <div id="result-stats" class="result-stats"></div>
+        <button id="result-next" class="btn btn-primary btn-big"></button>
+        <button id="result-home" class="btn btn-ghost">← Back to map</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="fx-layer"></div>
+
+  <script src="quests.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
