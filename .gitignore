@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Secrets & local config — NEVER commit these
+.env
+.env.local
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
+*.swp

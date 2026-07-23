@@ -1,0 +1,13 @@
+{
+  "name": "mindquest",
+  "version": "1.0.0",
+  "description": "A learning RPG — turn any topic into a quest with XP, streaks, and boss battles",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.113.0"
+  }
+}
