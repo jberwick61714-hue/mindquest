@@ -739,15 +739,22 @@ document.addEventListener("keydown", (e) => {
     }
   } catch { /* ignore malformed params */ }
 
+  const disableForge = () => {
+    $("forge-desc").textContent =
+      "✨ You're playing the free demo — all three quests, mastery mode, misconception feedback, and spaced review work fully, right here, with zero setup. The live AI tutor (forge a quest on ANY topic, misconception coaching, and the adaptive boss) needs a running server with an API key — clone the repo and run it locally to unlock it (see the README).";
+    $("forge-btn").disabled = true;
+    $("forge-topic").disabled = true;
+    document.querySelectorAll("#forge-examples .chip").forEach((c) => (c.disabled = true));
+  };
   try {
     const r = await fetch("/api/status");
+    if (!r.ok) throw new Error("status unavailable");
     const { ai } = await r.json();
     G.aiAvailable = ai;
-    if (!ai) {
-      $("forge-desc").textContent =
-        "⚠️ The AI tutor is offline right now — but the three built-in quests below are fully playable, with mastery mode, misconception feedback, and spaced review. To unlock AI quest-forging, coaching, and the adaptive boss, add an Anthropic API key (see the README) and restart the server.";
-      $("forge-btn").disabled = true;
-      $("forge-topic").disabled = true;
-    }
-  } catch { /* server not reachable for status — leave defaults */ }
+    if (!ai) disableForge();
+  } catch {
+    // No server (e.g. static hosting) or status unreachable — run as the offline demo.
+    G.aiAvailable = false;
+    disableForge();
+  }
 })();
