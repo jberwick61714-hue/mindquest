@@ -4,7 +4,11 @@
 the loop, not just quizzes you.** Levels, hearts, XP, streak combos, power-ups, and boss battles keep
 learners engaged; genuine learning-science mechanics make what they learn actually stick.
 
-> 🎬 Recording a demo? See **[DEMO.md](DEMO.md)** for a ready-to-shoot 2-minute script, shot list, and runbook.
+## ▶️ [**Play it now — zero setup**](https://jberwick61714-hue.github.io/mindquest/) 🎮
+
+**No install, no account, no key** — just click and play the full game: three quests, mastery mode,
+misconception feedback, and spaced repetition, right in your browser. *(The live AI tutor — quest-forging,
+coaching, adaptive boss — runs when you host it with a key; see below.)*
 
 > 🎮 **Plays instantly with zero setup.** Three full quests are built in and need no account, no key,
 > and no internet. The AI features are an optional bonus that layer on when a key is present.
