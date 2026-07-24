@@ -1,11 +1,13 @@
 # 🗡️ MindQuest — Learning is the Adventure
 
-**An educational game that turns any topic into an RPG quest.** Instead of boring flashcards, you get
-levels, hearts, XP, streak combos, power-ups, and boss battles — so learners stay locked in instead of
-zoning out.
+**An educational game that turns any topic into an RPG quest — with an AI tutor that teaches you *inside*
+the loop, not just quizzes you.** Levels, hearts, XP, streak combos, power-ups, and boss battles keep
+learners engaged; genuine learning-science mechanics make what they learn actually stick.
+
+> 🎬 Recording a demo? See **[DEMO.md](DEMO.md)** for a ready-to-shoot 2-minute script, shot list, and runbook.
 
 > 🎮 **Plays instantly with zero setup.** Three full quests are built in and need no account, no key,
-> and no internet. The AI "Forge a Quest" feature is an optional bonus (see below).
+> and no internet. The AI features are an optional bonus that layer on when a key is present.
 
 ---
 
@@ -18,38 +20,44 @@ npm install
 npm start
 ```
 
-Then open **http://localhost:4173** and play. That's it.
-
-*(Port in use? `PORT=4174 npm start`.)*
+Then open **http://localhost:4173** and play. *(Port in use? `PORT=4174 npm start`.)*
 
 ---
 
-## 🎯 How it plays
+## 🧠 Why it actually teaches (not just tests)
 
-- **Pick a quest** — 3 built in: *Guardians of the Solar System*, *The Code Warrior's Gauntlet* (JavaScript),
-  and *Legends of Ancient Rome*
-- Fight through **3 levels of escalating difficulty** — 4 questions each, **3 hearts** per level
-- Correct answers earn **XP with streak multipliers** (×2 at a 3-streak, ×3 at 5) plus 🪙 coins
-- Spend coins on **power-ups**: 💡 Hint and ✂️ 50/50
-- Finish with a **boss battle** — correct answers deal damage (streaks land critical hits), wrong answers
-  cost hearts, and a live HP bar tracks the fight
-- **Every answer teaches** — right or wrong, you get a one-line explanation, so mistakes still stick
-- Your **hero level, XP, coins, and cleared quests persist** in the browser between sessions
-- Full **keyboard support**, arcade sound effects, floating XP, and confetti victories
+Most quiz apps check a box and move on. MindQuest is built on evidence-based learning science:
+
+- **Mastery, not "passing."** Miss a question and it comes back — penalty-free — and the level only
+  clears once you've answered *every* question correctly. Errors become corrective retrieval, not a
+  silent heart loss.
+- **Misconception feedback.** When you pick a wrong multiple-choice answer, it addresses *why that
+  specific choice* is wrong — the highest-value teaching moment in any question.
+- **Spaced repetition.** Every question you miss is scheduled with a Leitner system and resurfaced in a
+  **🧠 Daily Review** deck days later — retrieval-after-delay is the best-evidenced driver of durable memory.
+- **Elaborative feedback on every answer**, right or wrong, so mistakes teach instead of just costing points.
 
 ---
 
-## 🤖 Optional: AI "Forge a Quest"
+## 🤖 The AI tutor (6 live features, powered by Claude)
 
-With an Anthropic API key, MindQuest unlocks two AI features powered by Claude (`claude-opus-4-8`):
+With an Anthropic API key, AI lives *inside* the learning loop — it reacts to how you're doing:
 
-- **⚒️ Forge a Quest** — type *any* topic (or paste your own lecture notes) and Claude generates a
-  complete, balanced quest: 3 levels, 17 questions with hints and explanations, and a themed boss — all
-  returned as validated JSON via [structured outputs](https://docs.claude.com).
-- **Smart grading** — free-text answers that don't match exactly are judged by Claude, so synonyms and
-  misspellings still get fair credit.
+1. **⚒️ Forge a Quest** — type any topic (or paste your lecture notes) and Claude `claude-opus-4-8`
+   generates a complete, balanced quest — 3 levels, 17 questions, hints, explanations, and a themed boss —
+   as validated JSON via [structured outputs](https://platform.claude.com).
+2. **🔍 Misconception Coach** — get an answer wrong and Claude diagnoses the *reasoning error* behind
+   your specific choice, then gives a Socratic nudge that guides without revealing the answer.
+3. **👾 Adaptive Boss** — the boss regenerates its questions to target the exact concepts you struggled
+   with. It literally studies your weaknesses.
+4. **💡 Socratic Hint** — the Hint power-up consults Claude for a guiding question instead of dispensing
+   static text.
+5. **✅ Smart Grading** — free-text answers that don't match exactly are judged by Claude, so synonyms
+   and misspellings still get fair credit.
+6. **🧠 Personalized Debrief** — finish a quest and Claude reviews your whole session: a report card,
+   your weak areas, and a recommended next topic you can forge in one click.
 
-**To enable it:**
+**Enable it:**
 
 ```bash
 cp .env.example .env      # then paste your key into .env
@@ -57,32 +65,41 @@ npm start
 ```
 
 Get a key at [console.anthropic.com](https://console.anthropic.com). Your key lives in `.env`, which is
-gitignored — it never gets committed. If no key is present, the game simply runs in its always-available
-built-in mode and tells the player the forge is offline.
+gitignored. **If no key is present, the game degrades gracefully** — the three built-in quests, mastery
+mode, misconception feedback, and spaced review all still work; only the AI-generated features go quiet,
+with a clear notice. The AI is additive, never load-bearing.
 
 ---
 
-## 🧱 Tech
+## 🎯 The game layer
 
-- **Zero-framework frontend** — vanilla HTML/CSS/JS, WebAudio sound effects, `localStorage` saves
+- **3 levels of escalating difficulty** per quest, then a **boss battle** with a live HP bar, damage, and
+  critical hits on streaks
+- **XP with streak multipliers** (×2 at a 3-streak, ×3 at 5), 🪙 coins, and power-ups (💡 Hint, ✂️ 50/50)
+- **Hero level, XP, coins, cleared quests, and spaced-review schedule persist** between sessions
+- Full **keyboard support**, WebAudio sound effects (mutable), floating XP, and confetti victories
+- **Accessible:** ARIA live regions, `role=progressbar`, `prefers-reduced-motion`, visible focus rings
+
+---
+
+## 🧱 Tech & design
+
+- **Zero-framework frontend** — vanilla HTML/CSS/JS, WebAudio, `localStorage` saves, no build step
 - **Node.js built-in `http` server** — a single runtime dependency (`@anthropic-ai/sdk`)
-- **Claude API** with JSON-schema **structured outputs** for reliable, correct quest generation
-- **Graceful degradation** — the AI layer is entirely optional; the core game never depends on the network
-
----
-
-## 📁 Structure
+- **Claude API** with JSON-schema **structured outputs** everywhere the AI returns data, plus a
+  server-side sanitizer so a malformed AI response can never crash the client
+- **Graceful degradation by design** — the core game never depends on the network
 
 ```
 mindquest/
-├── server.js          # Node http server + Claude endpoints (/api/quest, /api/grade, /api/status)
+├── server.js          # http server + 7 endpoints (status, quest, grade, coach, hint, boss, debrief)
 ├── public/
 │   ├── index.html     # game shell
-│   ├── style.css      # arcade RPG styling
-│   ├── game.js        # game engine (state, scoring, boss battles, power-ups, forge)
+│   ├── style.css      # arcade RPG styling (light/dark-agnostic, reduced-motion aware)
+│   ├── game.js        # engine: state, scoring, mastery redemption, spaced repetition, AI tutor loop
 │   └── quests.js      # the 3 built-in quest packs
-├── .env.example       # optional AI config template
-└── package.json
+├── DEMO.md            # 2-minute pitch script + runbook
+└── .env.example       # optional AI config
 ```
 
 Built for a hackathon — designed so a judge can open it and play in seconds, every time.
