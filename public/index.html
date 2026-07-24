@@ -19,6 +19,7 @@
           <div class="stat-chip">⭐ <span id="home-xp">0</span> XP</div>
           <div class="stat-chip">🏆 Lv <span id="home-level">1</span></div>
           <div class="stat-chip">🛡️ <span id="home-quests">0</span> quests won</div>
+          <button id="mute-btn" class="stat-chip mute-btn" type="button" aria-label="Mute sound">🔊</button>
         </div>
       </header>
 
@@ -33,11 +34,16 @@
                  placeholder="e.g. Photosynthesis, the French Revolution, SQL joins…" />
           <button id="forge-btn" class="btn btn-primary">⚒️ Forge Quest</button>
         </div>
+        <div id="forge-examples" class="forge-examples" aria-label="Example topics"></div>
         <details class="forge-notes">
           <summary>Optional: paste your own notes to build the quest from</summary>
           <textarea id="forge-notes" rows="5" placeholder="Paste lecture notes, a textbook excerpt, study material…"></textarea>
         </details>
-        <p id="forge-status" class="forge-status"></p>
+        <div id="forge-progress" class="forge-progress hidden" role="progressbar"
+             aria-label="Forging quest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="forge-progress-fill" class="forge-progress-fill"></div>
+        </div>
+        <p id="forge-status" class="forge-status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -56,10 +62,13 @@
     <section id="screen-play" class="screen">
       <div class="hud">
         <div class="hud-left">
-          <span id="hud-hearts" class="hearts">❤️❤️❤️</span>
+          <span id="hud-hearts" class="hearts" aria-live="polite" aria-label="Hearts remaining">❤️❤️❤️</span>
         </div>
         <div class="hud-mid">
-          <div class="progress-track"><div id="hud-progress" class="progress-fill"></div></div>
+          <div class="progress-track">
+            <div id="hud-progress" class="progress-fill" role="progressbar"
+                 aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          </div>
         </div>
         <div class="hud-right">
           <span id="hud-streak" class="streak hidden">🔥0</span>
@@ -74,7 +83,10 @@
           <span id="boss-emoji" class="boss-emoji">🐉</span>
           <span id="boss-name" class="boss-name"></span>
         </div>
-        <div class="boss-hp-track"><div id="boss-hp" class="boss-hp-fill"></div></div>
+        <div class="boss-hp-track">
+          <div id="boss-hp" class="boss-hp-fill" role="progressbar"
+               aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+        </div>
       </div>
 
       <div id="question-card" class="question-card">
@@ -92,9 +104,10 @@
         <p id="q-hint" class="hint-text hidden"></p>
       </div>
 
-      <div id="feedback" class="feedback hidden">
+      <div id="feedback" class="feedback hidden" aria-live="assertive">
         <h3 id="fb-title"></h3>
         <p id="fb-explain"></p>
+        <p id="fb-coach" class="fb-coach hidden"></p>
         <button id="fb-next" class="btn btn-primary btn-big">Continue →</button>
       </div>
     </section>
@@ -106,6 +119,7 @@
         <h2 id="result-title"></h2>
         <p id="result-sub"></p>
         <div id="result-stats" class="result-stats"></div>
+        <div id="result-extra" class="result-extra hidden"></div>
         <button id="result-next" class="btn btn-primary btn-big"></button>
         <button id="result-home" class="btn btn-ghost">← Back to map</button>
       </div>

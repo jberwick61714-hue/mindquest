@@ -236,6 +236,72 @@ body {
 }
 @keyframes confetti-fall { to { transform: translateY(110vh) rotate(720deg); } }
 
+/* ===== Daily Review card ===== */
+.review-card { border-color: var(--cyan); background: linear-gradient(160deg, #12313f, #14243f); }
+.review-card:hover { border-color: var(--cyan); }
+.review-badge {
+  position: absolute; top: 12px; right: 12px; background: var(--cyan); color: #06283a;
+  font-weight: 800; font-size: .72rem; padding: 4px 9px; border-radius: 999px;
+}
+
+/* ===== Mute toggle ===== */
+.mute-btn { cursor: pointer; font-family: inherit; line-height: 1; }
+.mute-btn:hover { border-color: var(--violet); }
+
+/* ===== Forge example chips ===== */
+.forge-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  font-family: inherit; cursor: pointer; background: var(--bg-1); color: var(--muted);
+  border: 1px solid var(--edge); border-radius: 999px; padding: 7px 14px; font-size: .85rem;
+  font-weight: 600; transition: border-color .12s ease, color .12s ease, transform .1s ease;
+}
+.chip:hover { border-color: var(--cyan); color: var(--text); }
+.chip:active { transform: scale(.95); }
+
+/* ===== Forge progress bar ===== */
+.forge-progress {
+  margin-top: 14px; height: 12px; background: var(--bg-1);
+  border: 1px solid var(--edge); border-radius: 999px; overflow: hidden;
+}
+.forge-progress-fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, var(--cyan));
+  transition: width .25s ease;
+}
+
+/* ===== Misconception coach line ===== */
+.fb-coach {
+  margin: -6px 0 16px; padding: 12px 16px; border-radius: 12px; line-height: 1.5;
+  background: rgba(85, 224, 255, .09); border: 1px solid rgba(85, 224, 255, .35);
+  color: #cdeffb; font-size: .95rem;
+}
+
+/* ===== Result debrief ===== */
+.result-extra { margin: 0 0 22px; }
+.debrief-loading { color: var(--muted); font-size: .95rem; }
+.debrief {
+  text-align: left; background: var(--bg-1); border: 1px solid var(--edge);
+  border-radius: 14px; padding: 16px 18px;
+}
+.debrief h4 { color: var(--violet); margin-bottom: 8px; font-size: 1rem; }
+.debrief p { color: var(--text); opacity: .92; line-height: 1.5; margin-bottom: 8px; font-size: .92rem; }
+.debrief .weak { color: var(--gold); }
+.debrief .enc { color: var(--green); }
+.debrief .btn { margin-top: 8px; width: 100%; font-size: .92rem; }
+
+/* ===== Focus visibility (keyboard/accessibility) ===== */
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+
+/* ===== Respect reduced-motion preference ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 520px) {
   .q-text { font-size: 1.15rem; }
   .powerups { flex-wrap: wrap; }
