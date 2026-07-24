@@ -435,19 +435,17 @@ function resolveAnswer(good, q, opts = {}) {
 // Offline: authored per-choice note. Online: Claude diagnoses the reasoning error + Socratic nudge.
 function renderCoach(q, playerAnswer, chosenIndex, correctText) {
   const coachEl = $("fb-coach");
-  const authored = q.type === "mc" && Array.isArray(q.whyWrong) && q.whyWrong[chosenIndex];
-  if (authored) {
-    coachEl.textContent = "🔍 " + q.whyWrong[chosenIndex];
-    coachEl.classList.remove("hidden");
-  }
+  const authored = q.type === "mc" && Array.isArray(q.whyWrong) && q.whyWrong[chosenIndex]
+    ? q.whyWrong[chosenIndex] : null;
+  // Show the authored note instantly (great perceived latency); it stays visible while AI loads.
+  if (authored) { coachEl.textContent = "🔍 " + authored; coachEl.classList.remove("hidden"); }
   if (!G.aiAvailable) return;
 
   const seq = G.answerSeq; // only apply the result if we're still on this question
-  coachEl.textContent = "🔍 Coach is analyzing your answer…";
-  coachEl.classList.remove("hidden");
+  if (!authored) { coachEl.textContent = "🔍 Coach is analyzing your answer…"; coachEl.classList.remove("hidden"); }
   const fallback = () => {
     if (seq !== G.answerSeq) return;
-    if (authored) coachEl.textContent = "🔍 " + q.whyWrong[chosenIndex];
+    if (authored) coachEl.textContent = "🔍 " + authored;
     else coachEl.classList.add("hidden");
   };
   fetch("/api/coach", {
