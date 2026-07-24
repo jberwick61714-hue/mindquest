@@ -35,6 +35,7 @@ const G = {
   locked: false, aiAvailable: false,
   queue: [], levelTotal: 0, isRedeem: false, lastGood: false,
   missed: [], results: [], bossPrep: null, bossAdapted: false,
+  answerSeq: 0, resultSeq: 0, // guard async coach/debrief against stale renders
 };
 
 // ---------- helpers ----------
@@ -286,6 +287,7 @@ function renderHUD() {
 }
 
 function renderQuestion() {
+  G.answerSeq++; // invalidates any in-flight coach fetch from the previous question
   G.isRedeem = G.mode === "level" && G.queue[0] && G.queue[0].redeem;
   const q = currentQuestion();
   if (!q) return; // safety
@@ -440,19 +442,22 @@ function renderCoach(q, playerAnswer, chosenIndex, correctText) {
   }
   if (!G.aiAvailable) return;
 
+  const seq = G.answerSeq; // only apply the result if we're still on this question
   coachEl.textContent = "🔍 Coach is analyzing your answer…";
   coachEl.classList.remove("hidden");
+  const fallback = () => {
+    if (seq !== G.answerSeq) return;
+    if (authored) coachEl.textContent = "🔍 " + q.whyWrong[chosenIndex];
+    else coachEl.classList.add("hidden");
+  };
   fetch("/api/coach", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question: q.q, correctAnswer: correctText, playerAnswer, explain: q.explain }),
   }).then((r) => (r.ok ? r.json() : null)).then((c) => {
+    if (seq !== G.answerSeq) return; // player already advanced — don't bleed onto the next question
     if (c && c.diagnosis) coachEl.textContent = `🔍 ${c.diagnosis} ${c.nudge || ""}`.trim();
-    else if (authored) coachEl.textContent = "🔍 " + q.whyWrong[chosenIndex];
-    else coachEl.classList.add("hidden");
-  }).catch(() => {
-    if (authored) coachEl.textContent = "🔍 " + q.whyWrong[chosenIndex];
-    else coachEl.classList.add("hidden");
-  });
+    else fallback();
+  }).catch(fallback);
 }
 
 // ---------- advancing ----------
@@ -508,6 +513,7 @@ function nextStep() {
 }
 
 function showResult({ emoji, title, sub, nextLabel, onNext, stats }) {
+  G.resultSeq++; // invalidates any in-flight debrief from a previous result screen
   $("result-emoji").textContent = emoji;
   $("result-title").textContent = title;
   $("result-sub").textContent = sub;
@@ -568,12 +574,14 @@ function showVictory() {
 function renderDebrief() {
   if (!G.aiAvailable || G.quest.review || !G.results.length) return;
   const extra = $("result-extra");
+  const seq = G.resultSeq; // only apply if still on this result screen
   extra.classList.remove("hidden");
   extra.innerHTML = '<div class="debrief-loading">🧠 Your coach is reviewing your session…</div>';
   fetch("/api/debrief", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ questTitle: G.quest.title, results: G.results }),
   }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (seq !== G.resultSeq) return; // navigated away — don't write onto a later screen
     if (!d || !d.summary) { extra.classList.add("hidden"); return; }
     const weak = Array.isArray(d.weakAreas) && d.weakAreas.length
       ? `<p class="weak">📌 Focus next on: ${d.weakAreas.map(escapeHtml).join(", ")}</p>` : "";
@@ -606,6 +614,7 @@ $("pw-hint").onclick = async () => {
   const staticHint = "💡 " + (q.hint || "Think it through.");
   if (!G.aiAvailable) { hintEl.textContent = staticHint; return; }
   // AI: a Socratic hint tailored to this question (guides, never reveals)
+  const seq = G.answerSeq;
   hintEl.textContent = "💡 Consulting the Oracle…";
   try {
     const correctAnswer = q.type === "mc" ? q.choices[q.answer] : q.answers[0];
@@ -614,8 +623,9 @@ $("pw-hint").onclick = async () => {
       body: JSON.stringify({ question: q.q, choices: q.choices || [], correctAnswer }),
     });
     const j = r.ok ? await r.json() : null;
+    if (seq !== G.answerSeq) return; // advanced already — don't overwrite the next question's hint
     hintEl.textContent = j && j.hint ? "💡 " + j.hint : staticHint;
-  } catch { hintEl.textContent = staticHint; }
+  } catch { if (seq === G.answerSeq) hintEl.textContent = staticHint; }
 };
 
 $("pw-fifty").onclick = () => {
